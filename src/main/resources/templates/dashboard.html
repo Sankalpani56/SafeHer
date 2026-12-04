@@ -1,0 +1,783 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SafeHer - User Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f7f3fc;
+            color: #352044;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(180deg, #48216f, #29113f);
+            color: white;
+            padding: 32px 20px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            padding-left: 12px;
+        }
+
+        .logo span {
+            color: #d7b5ff;
+        }
+
+        .sidebar-subtitle {
+            color: #cbb6df;
+            font-size: 11px;
+            letter-spacing: 2px;
+            padding-left: 12px;
+            margin-bottom: 50px;
+        }
+
+        .nav-title {
+            color: #bda4d4;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            padding-left: 12px;
+            margin-bottom: 15px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 15px 13px;
+            margin-bottom: 9px;
+            border-radius: 11px;
+            color: #eadcf7;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            transform: translateX(4px);
+        }
+
+        .nav-icon {
+            font-size: 19px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .sidebar-note {
+            background: rgba(255,255,255,0.09);
+            border: 1px solid rgba(255,255,255,0.13);
+            border-radius: 13px;
+            padding: 17px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar-note h4 {
+            font-size: 13px;
+            margin-bottom: 8px;
+            color: #f1e4ff;
+        }
+
+        .sidebar-note p {
+            color: #cbb6df;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .logout {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 10px;
+            background: transparent;
+            color: white;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .logout:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 35px 45px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .topbar-label {
+            color: #927fa4;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .topbar h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            color: #392052;
+            margin-top: 5px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            padding: 10px 16px;
+            border-radius: 30px;
+            box-shadow: 0 3px 15px rgba(65,30,100,0.06);
+        }
+
+        .profile-icon {
+            width: 37px;
+            height: 37px;
+            border-radius: 50%;
+            background: #eee0ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+        }
+
+        .profile span {
+            font-size: 12px;
+            color: #61437c;
+            font-weight: 700;
+        }
+
+        .welcome-banner {
+            position: relative;
+            overflow: hidden;
+            min-height: 255px;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+
+            background-image:
+                    linear-gradient(
+                            90deg,
+                            rgba(54,22,86,0.95) 0%,
+                            rgba(75,35,110,0.82) 55%,
+                            rgba(75,35,110,0.20) 100%
+                    ),
+                    url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1200&auto=format&fit=crop');
+
+            background-size: cover;
+            background-position: center 35%;
+            box-shadow: 0 12px 30px rgba(67,32,102,0.15);
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 1;
+            max-width: 500px;
+            color: white;
+        }
+
+        .welcome-tag {
+            display: inline-block;
+            padding: 8px 15px;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 30px;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-bottom: 17px;
+        }
+
+        .welcome-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .welcome-content p {
+            color: #e8d8f8;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            color: #392052;
+            font-size: 24px;
+        }
+
+        .section-heading p {
+            color: #9788a4;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            min-width: 0;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #eee5f5;
+            padding: 25px;
+            border-radius: 17px;
+            min-height: 190px;
+            box-shadow: 0 4px 18px rgba(65,30,100,0.04);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(65,30,100,0.12);
+            border-color: #d9c1f0;
+        }
+
+        .card-icon {
+            width: 53px;
+            height: 53px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 19px;
+        }
+
+        .icon-purple {
+            background: #f0e5ff;
+        }
+
+        .icon-pink {
+            background: #ffe8f1;
+        }
+
+        .icon-blue {
+            background: #e5f0ff;
+        }
+
+        .icon-orange {
+            background: #fff0e3;
+        }
+
+        .icon-green {
+            background: #e4f7ed;
+        }
+
+        .card h3 {
+            color: #472660;
+            font-size: 16px;
+            margin-bottom: 9px;
+        }
+
+        .card p {
+            color: #93869c;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .card-arrow {
+            position: absolute;
+            right: 23px;
+            bottom: 23px;
+            color: #9468b7;
+            font-size: 20px;
+            transition: 0.3s;
+        }
+
+        .card:hover .card-arrow {
+            transform: translateX(5px);
+        }
+
+        .sos-card {
+            border-left: 4px solid #db5a78;
+        }
+
+        .sos-card .card-icon {
+            background: #ffe7ed;
+        }
+
+        .journey-card {
+            border-left: 4px solid #70b58a;
+        }
+
+        .bottom-message {
+            margin-top: 30px;
+            background: linear-gradient(135deg, #eee1ff, #f8edff);
+            border-radius: 15px;
+            padding: 21px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .bottom-message-icon {
+            font-size: 28px;
+        }
+
+        .bottom-message h4 {
+            color: #593477;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .bottom-message p {
+            color: #8a759e;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 950px) {
+            .sidebar {
+                width: 210px;
+                padding: 25px 14px;
+            }
+
+            .main-content {
+                padding: 28px 25px;
+            }
+
+            .welcome-content h1 {
+                font-size: 30px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 20px;
+            }
+
+            .sidebar-subtitle,
+            .nav-title,
+            .sidebar-note {
+                display: none;
+            }
+
+            .logo {
+                margin-bottom: 18px;
+            }
+
+            .sidebar nav {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 7px;
+            }
+
+            .nav-link {
+                margin: 0;
+                padding: 12px 8px;
+                font-size: 11px;
+                gap: 7px;
+            }
+
+            .sidebar-bottom {
+                margin-top: 15px;
+            }
+
+            .main-content {
+                padding: 23px 17px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .topbar h2 {
+                font-size: 20px;
+            }
+
+            .profile {
+                padding: 8px;
+            }
+
+            .profile span {
+                display: none;
+            }
+
+            .welcome-banner {
+                min-height: 235px;
+                padding: 25px;
+            }
+
+            .welcome-content h1 {
+                font-size: 28px;
+            }
+
+            .welcome-content p {
+                font-size: 12px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                min-height: 170px;
+            }
+
+            .section-heading h2 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            Safe<span>Her.</span>
+        </div>
+
+        <div class="sidebar-subtitle">
+            WOMEN'S SAFETY PLATFORM
+        </div>
+
+        <div class="nav-title">MAIN MENU</div>
+
+        <nav>
+
+            <a th:href="@{/dashboard}"
+               class="nav-link active">
+                <span class="nav-icon">⌂</span>
+                Dashboard
+            </a>
+
+            <a th:href="@{/emergency-sos}"
+               class="nav-link">
+                <span class="nav-icon">🆘</span>
+                Emergency SOS
+            </a>
+
+            <a th:href="@{/emergency-contacts}"
+               class="nav-link">
+                <span class="nav-icon">♡</span>
+                Emergency Contacts
+            </a>
+
+            <a th:href="@{/location-sharing}"
+               class="nav-link">
+                <span class="nav-icon">⌖</span>
+                Location Sharing
+            </a>
+
+            <a th:href="@{/incident-report}"
+               class="nav-link">
+                <span class="nav-icon">▤</span>
+                Report Incident
+            </a>
+
+            <!-- NEW SAFE JOURNEY LINK -->
+            <a th:href="@{/safe-journey}"
+               class="nav-link">
+                <span class="nav-icon">🛡️</span>
+                Safe Journey
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-note">
+                <h4>💜 Stay Safe, Stay Strong</h4>
+                <p>
+                    Your safety matters. Stay connected
+                    with the people you trust.
+                </p>
+            </div>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="logout">
+                    ↪ Logout
+                </button>
+            </form>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <div>
+                <div class="topbar-label">
+                    SAFEHER / PERSONAL SPACE
+                </div>
+
+                <h2>Your Dashboard</h2>
+            </div>
+
+            <div class="profile">
+                <div class="profile-icon">👩🏻</div>
+                <span>SafeHer Member</span>
+            </div>
+
+        </div>
+
+        <!-- WELCOME BANNER -->
+
+        <section class="welcome-banner">
+
+            <div class="welcome-content">
+
+                <div class="welcome-tag">
+                    WELCOME TO SAFEHER
+                </div>
+
+                <h1>Your Safety.<br>
+                    Your Strength. Your Future.</h1>
+
+                <p>
+                    A safer digital space where you can
+                    access support, stay connected and
+                    manage your personal safety.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- FEATURES -->
+
+        <section>
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Your Safety Services</h2>
+                    <p>Choose a service to get started.</p>
+                </div>
+
+            </div>
+
+            <div class="cards">
+
+                <!-- SOS -->
+
+                <a th:href="@{/emergency-sos}"
+                   class="card-link">
+
+                    <div class="card sos-card">
+
+                        <div class="card-icon">
+                            🆘
+                        </div>
+
+                        <h3>Emergency SOS</h3>
+
+                        <p>
+                            Quickly prepare an emergency
+                            message with your location
+                            for your trusted contacts.
+                        </p>
+
+                        <span class="card-arrow">→</span>
+
+                    </div>
+
+                </a>
+
+                <!-- CONTACTS -->
+
+                <a th:href="@{/emergency-contacts}"
+                   class="card-link">
+
+                    <div class="card">
+
+                        <div class="card-icon icon-pink">
+                            ♡
+                        </div>
+
+                        <h3>Emergency Contacts</h3>
+
+                        <p>
+                            Add, manage and keep your
+                            trusted emergency contacts
+                            in one place.
+                        </p>
+
+                        <span class="card-arrow">→</span>
+
+                    </div>
+
+                </a>
+
+                <!-- LOCATION -->
+
+                <a th:href="@{/location-sharing}"
+                   class="card-link">
+
+                    <div class="card">
+
+                        <div class="card-icon icon-blue">
+                            📍
+                        </div>
+
+                        <h3>Location Sharing</h3>
+
+                        <p>
+                            Get your current location
+                            and create a Google Maps
+                            link to share with others.
+                        </p>
+
+                        <span class="card-arrow">→</span>
+
+                    </div>
+
+                </a>
+
+                <!-- INCIDENT REPORT -->
+
+                <a th:href="@{/incident-report}"
+                   class="card-link">
+
+                    <div class="card">
+
+                        <div class="card-icon icon-orange">
+                            📝
+                        </div>
+
+                        <h3>Report Incident</h3>
+
+                        <p>
+                            Submit safety-related incident
+                            reports through the
+                            SafeHer platform.
+                        </p>
+
+                        <span class="card-arrow">→</span>
+
+                    </div>
+
+                </a>
+
+                <!-- NEW SAFE JOURNEY CARD -->
+
+                <a th:href="@{/safe-journey}"
+                   class="card-link">
+
+                    <div class="card journey-card">
+
+                        <div class="card-icon icon-green">
+                            🛡️
+                        </div>
+
+                        <h3>Safe Journey Check-in</h3>
+
+                        <p>
+                            Plan your journey, set an expected
+                            arrival time and confirm when
+                            you reach your destination safely.
+                        </p>
+
+                        <span class="card-arrow">→</span>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- BOTTOM MESSAGE -->
+
+        <div class="bottom-message">
+
+            <div class="bottom-message-icon">
+                💜
+            </div>
+
+            <div>
+                <h4>You Deserve to Feel Safe</h4>
+
+                <p>
+                    Stay connected with trusted people.
+                    Remember, your safety and well-being matter.
+                </p>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

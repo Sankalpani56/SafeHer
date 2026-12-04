@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>SafeHer - Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+            background: #f5efff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .main-container {
+            width: 1100px;
+            max-width: 100%;
+            min-height: 650px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 70px rgba(68, 30, 105, 0.16);
+        }
+
+        /* LEFT IMAGE SECTION */
+
+        .image-section {
+            position: relative;
+            background-image:
+                    linear-gradient(
+                            180deg,
+                            rgba(48, 18, 83, 0.15),
+                            rgba(48, 18, 83, 0.82)
+                    ),
+                    url('https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=1000&auto=format&fit=crop');
+
+            background-size: cover;
+            background-position: center;
+            min-height: 650px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 40px;
+            color: white;
+        }
+
+        .brand {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .brand span {
+            color: #e4c5ff;
+        }
+
+        .image-content {
+            max-width: 430px;
+        }
+
+        .image-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 43px;
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .image-content p {
+            color: #f1e6ff;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .image-tag {
+            display: inline-block;
+            margin-bottom: 18px;
+            padding: 9px 17px;
+            border: 1px solid rgba(255,255,255,0.45);
+            border-radius: 30px;
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(8px);
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .image-footer {
+            font-size: 12px;
+            color: #eadcf8;
+        }
+
+        /* RIGHT LOGIN SECTION */
+
+        .login-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 65px 60px;
+        }
+
+        .small-brand {
+            color: #8b5bc2;
+            font-weight: 800;
+            font-size: 13px;
+            letter-spacing: 3px;
+            margin-bottom: 35px;
+        }
+
+        .login-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: #321653;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #91869c;
+            font-size: 14px;
+            margin-bottom: 35px;
+            line-height: 1.7;
+        }
+
+        .error {
+            background: #fff0f1;
+            color: #bd3449;
+            padding: 13px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .success {
+            background: #edfff4;
+            color: #21834d;
+            padding: 13px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #49335e;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            height: 52px;
+            padding: 0 16px;
+            border: 1px solid #e6dcef;
+            border-radius: 11px;
+            background: #fcfaff;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            color: #352044;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #9361c6;
+            box-shadow: 0 0 0 4px rgba(147, 97, 198, 0.10);
+            background: white;
+        }
+
+        .password-input {
+            padding-right: 65px !important;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #8056a6;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            width: auto;
+            padding: 5px;
+        }
+
+        .login-button {
+            width: 100%;
+            height: 53px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #7040a5, #48216f);
+            color: white;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(93, 47, 137, 0.23);
+            transition: 0.3s;
+        }
+
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(93, 47, 137, 0.32);
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 28px;
+            font-size: 13px;
+            color: #8b8095;
+        }
+
+        .register-link a {
+            color: #7442a8;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        .bottom-note {
+            margin-top: 45px;
+            text-align: center;
+            color: #aaa0b4;
+            font-size: 11px;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 800px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .main-container {
+                grid-template-columns: 1fr;
+                max-width: 480px;
+            }
+
+            .image-section {
+                min-height: 260px;
+                padding: 25px;
+            }
+
+            .image-content h1 {
+                font-size: 29px;
+            }
+
+            .image-content p {
+                font-size: 12px;
+            }
+
+            .image-footer {
+                display: none;
+            }
+
+            .brand {
+                font-size: 22px;
+            }
+
+            .login-section {
+                padding: 40px 28px;
+            }
+
+            .login-section h2 {
+                font-size: 30px;
+            }
+
+            .small-brand {
+                margin-bottom: 20px;
+            }
+
+            .bottom-note {
+                margin-top: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <!-- LEFT IMAGE SECTION -->
+
+    <div class="image-section">
+
+        <div class="brand">
+            Safe<span>Her.</span>
+        </div>
+
+        <div class="image-content">
+
+            <div class="image-tag">
+                WOMEN'S SAFETY & SUPPORT
+            </div>
+
+            <h1>Your Safety.<br>
+                Your Strength.<br>
+                Your Future.</h1>
+
+            <p>
+                A safer digital space where women can feel
+                supported, empowered and connected.
+                Because every woman deserves to feel safe.
+            </p>
+
+        </div>
+
+        <div class="image-footer">
+            Empowering women through digital technology.
+        </div>
+
+    </div>
+
+    <!-- RIGHT LOGIN SECTION -->
+
+    <div class="login-section">
+
+        <div class="small-brand">
+            SAFEHER COMMUNITY
+        </div>
+
+        <h2>Welcome Back!</h2>
+
+        <p class="subtitle">
+            Sign in to your SafeHer account and
+            access your personal safety dashboard.
+        </p>
+
+        <!-- Login Error Message -->
+
+        <div class="error" th:if="${param.error}">
+            Invalid email address or password.
+            Please try again.
+        </div>
+
+        <!-- Logout Success Message -->
+
+        <div class="success" th:if="${param.logout}">
+            You have successfully logged out.
+        </div>
+
+        <!-- Login Form -->
+
+        <form th:action="@{/login}" method="post">
+
+            <div class="form-group">
+
+                <label for="email">Email Address</label>
+
+                <div class="input-wrapper">
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="Enter your email address"
+                           autocomplete="username"
+                           required>
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="password">Password</label>
+
+                <div class="input-wrapper">
+
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           class="password-input"
+                           placeholder="Enter your password"
+                           autocomplete="current-password"
+                           required>
+
+                    <button type="button"
+                            class="toggle-password"
+                            onclick="togglePassword()">
+                        Show
+                    </button>
+
+                </div>
+
+            </div>
+
+            <button type="submit" class="login-button">
+                Sign In →
+            </button>
+
+        </form>
+
+        <div class="register-link">
+            Don't have an account?
+            <a th:href="@{/register}">Create Account</a>
+        </div>
+
+        <div class="bottom-note">
+            © 2026 SafeHer. All Rights Reserved.
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    function togglePassword() {
+
+        const passwordInput =
+            document.getElementById("password");
+
+        const toggleButton =
+            document.querySelector(".toggle-password");
+
+        if (passwordInput.type === "password") {
+
+            passwordInput.type = "text";
+            toggleButton.textContent = "Hide";
+
+        } else {
+
+            passwordInput.type = "password";
+            toggleButton.textContent = "Show";
+
+        }
+    }
+</script>
+
+</body>
+</html>

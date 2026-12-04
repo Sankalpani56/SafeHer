@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SafeHer - Your Safety, Our Priority</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #faf8ff;
+            color: #29213b;
+        }
+
+        /* Navigation */
+
+        nav {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .logo {
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+        }
+
+        .nav-buttons a {
+            text-decoration: none;
+            color: white;
+            margin-left: 15px;
+            padding: 11px 23px;
+            border-radius: 25px;
+            font-weight: bold;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .login-btn {
+            border: 1px solid white;
+        }
+
+        .register-btn {
+            background: #a855f7;
+        }
+
+        .nav-buttons a:hover {
+            background: white;
+            color: #7136a5;
+            transform: translateY(-3px);
+        }
+
+        /* Hero Section */
+
+        .hero {
+            min-height: 100vh;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+
+            background-image: url('/images/safeher-home.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                    to bottom,
+                    rgba(28, 10, 48, 0.12),
+                    rgba(28, 10, 48, 0.05) 55%,
+                    rgba(28, 10, 48, 0.65)
+            );
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 30px 20px 55px;
+        }
+
+        .hero-content p {
+            color: white;
+            font-size: 17px;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+        }
+
+        .hero-buttons a {
+            display: inline-block;
+            text-decoration: none;
+            padding: 15px 35px;
+            border-radius: 30px;
+            margin: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .primary-btn {
+            background: #a855f7;
+            color: white;
+            box-shadow: 0 5px 20px rgba(80, 20, 120, 0.3);
+        }
+
+        .secondary-btn {
+            border: 2px solid white;
+            color: white;
+            background: rgba(40, 15, 60, 0.25);
+        }
+
+        .hero-buttons a:hover {
+            transform: translateY(-4px);
+            background: #d8b4fe;
+            color: #30104d;
+        }
+
+        /* About Section */
+
+        .section {
+            padding: 85px 10%;
+            text-align: center;
+        }
+
+        .section h2 {
+            font-size: 36px;
+            color: #7136a5;
+            margin-bottom: 20px;
+        }
+
+        .section p {
+            max-width: 850px;
+            margin: auto;
+            line-height: 1.9;
+            color: #655b70;
+            font-size: 17px;
+        }
+
+        /* Features */
+
+        .features {
+            background: #f1e9fb;
+        }
+
+        .feature-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 45px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 35px 22px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(80, 40, 110, 0.08);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .feature-card .icon {
+            font-size: 40px;
+            margin-bottom: 18px;
+        }
+
+        .feature-card h3 {
+            color: #7136a5;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            font-size: 15px;
+        }
+
+        /* Why SafeHer */
+
+        .why-section {
+            background: white;
+        }
+
+        .why-section h2 {
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+
+        footer {
+            background: #29143f;
+            color: white;
+            text-align: center;
+            padding: 28px 15px;
+            line-height: 1.8;
+        }
+
+        /* Mobile Responsive */
+
+        @media(max-width: 600px) {
+
+            nav {
+                padding: 20px 5%;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+
+            .nav-buttons a {
+                padding: 9px 12px;
+                font-size: 12px;
+                margin-left: 4px;
+            }
+
+            .hero {
+                background-position: center;
+                min-height: 650px;
+            }
+
+            .hero-content {
+                padding-bottom: 35px;
+            }
+
+            .hero-content p {
+                font-size: 14px;
+            }
+
+            .hero-buttons a {
+                padding: 12px 22px;
+                font-size: 14px;
+            }
+
+            .section {
+                padding: 65px 7%;
+            }
+
+            .section h2 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+
+<nav>
+    <div class="logo">SafeHer</div>
+
+    <div class="nav-buttons">
+        <a th:href="@{/login}" class="login-btn">Login</a>
+        <a th:href="@{/register}" class="register-btn">Join Us</a>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+
+<section class="hero">
+
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+
+        <p>Start your journey with confidence.</p>
+
+        <div class="hero-buttons">
+
+            <a th:href="@{/register}" class="primary-btn">
+                Get Started
+            </a>
+
+            <a th:href="@{/login}" class="secondary-btn">
+                Login
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- About Section -->
+
+<section class="section">
+
+    <h2>About SafeHer</h2>
+
+    <p>
+        SafeHer is a women’s safety and support platform designed
+        to help women feel more secure during their daily journeys.
+        With emergency contacts, incident reporting and safe journey
+        monitoring, we aim to create a safer and more supportive
+        environment for every woman.
+    </p>
+
+</section>
+
+<!-- Features Section -->
+
+<section class="section features">
+
+    <h2>Our Safety Features</h2>
+
+    <p>
+        Smart features designed to support your safety and peace of mind.
+    </p>
+
+    <div class="feature-container">
+
+        <div class="feature-card">
+            <div class="icon">🚨</div>
+            <h3>Emergency SOS</h3>
+            <p>Quick access to emergency support and alert message previews.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">👥</div>
+            <h3>Emergency Contacts</h3>
+            <p>Keep your trusted emergency contacts in one convenient place.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">📍</div>
+            <h3>Location Sharing</h3>
+            <p>Access location-sharing support during your journeys.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">🛡️</div>
+            <h3>Safe Journey</h3>
+            <p>Monitor your journey and identify overdue journey status.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">📝</div>
+            <h3>Incident Reporting</h3>
+            <p>Submit reports about safety-related incidents.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Why SafeHer -->
+
+<section class="section why-section">
+
+    <h2>Why SafeHer?</h2>
+
+    <p>
+        Because safety is not a privilege. It is a right.
+        SafeHer brings useful safety tools together in one platform,
+        helping women take an active role in their personal safety.
+        Your journey matters. Your safety matters.
+    </p>
+
+</section>
+
+<!-- Footer -->
+
+<footer>
+
+    <h3>SafeHer 💜</h3>
+
+    <p>Your Safety, Our Priority.</p>
+
+    <p>© 2026 SafeHer. All Rights Reserved.</p>
+
+</footer>
+
+</body>
+</html>

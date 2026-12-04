@@ -1,0 +1,530 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SafeHer - Emergency Contacts</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5effb;
+            color: #332344;
+        }
+
+        header {
+            background: linear-gradient(110deg, #32145b, #7041a6);
+            color: white;
+            padding: 23px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(50, 20, 91, 0.2);
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            letter-spacing: 0.5px;
+        }
+
+        .header-tag {
+            font-size: 13px;
+            color: #eadcfb;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 22px 35px;
+        }
+
+        .hero {
+            min-height: 245px;
+            border-radius: 22px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 38px;
+            margin-bottom: 30px;
+            background:
+                    linear-gradient(90deg, rgba(39, 15, 70, 0.93), rgba(76, 37, 112, 0.65), rgba(76, 37, 112, 0.1)),
+                    url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1400&auto=format&fit=crop')
+                    center/cover;
+            box-shadow: 0 10px 30px rgba(70, 36, 105, 0.15);
+        }
+
+        .hero-content {
+            max-width: 530px;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content small {
+            color: #e4cef9;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin: 12px 0;
+        }
+
+        .hero p {
+            color: #f0e7f8;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .message {
+            padding: 14px 18px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .success {
+            background: #e4f6eb;
+            color: #18743a;
+            border: 1px solid #bce5ca;
+        }
+
+        .error {
+            background: #fde8e8;
+            color: #b42318;
+            border: 1px solid #f5c2c2;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.4fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .card {
+            background: white;
+            padding: 27px;
+            border-radius: 20px;
+            box-shadow: 0 7px 25px rgba(64, 31, 94, 0.07);
+            border: 1px solid #eee4f8;
+        }
+
+        .card-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .heading-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 13px;
+            background: #f0e6fb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: #48246e;
+            font-size: 22px;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: #927da5;
+            margin-top: 4px;
+        }
+
+        label {
+            display: block;
+            margin-top: 17px;
+            font-weight: 700;
+            font-size: 13px;
+            color: #54376e;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            margin-top: 8px;
+            border: 1px solid #e4d8ef;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            background: #fdfbff;
+            color: #332344;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #8d5bc0;
+            box-shadow: 0 0 0 3px rgba(141, 91, 192, 0.12);
+            background: white;
+        }
+
+        input::placeholder {
+            color: #b4a5c0;
+        }
+
+        .field-error {
+            color: #d33;
+            font-size: 12px;
+            margin-top: 6px;
+            display: block;
+        }
+
+        .add-button {
+            width: 100%;
+            background: linear-gradient(110deg, #7041a6, #8d5bc0);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 24px;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: 'DM Sans', sans-serif;
+            transition: 0.3s;
+        }
+
+        .add-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(112, 65, 166, 0.25);
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 520px;
+        }
+
+        th, td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #f0eaf5;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        th {
+            color: #7041a6;
+            background: #f8f3fc;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            color: #59466b;
+        }
+
+        tbody tr:hover {
+            background: #fcf9ff;
+        }
+
+        .delete {
+            background: #fff0f0;
+            color: #c03939;
+            padding: 8px 13px;
+            border: 1px solid #f5d0d0;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 0;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            transition: 0.2s;
+        }
+
+        .delete:hover {
+            background: #c03939;
+            color: white;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px 15px;
+            color: #927da5;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .empty-icon {
+            display: block;
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .back {
+            display: inline-flex;
+            align-items: center;
+            color: #7041a6;
+            text-decoration: none;
+            margin-top: 28px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .back:hover {
+            color: #32145b;
+            transform: translateX(-3px);
+        }
+
+        .bottom-note {
+            margin-top: 25px;
+            background: #eee4f8;
+            border-radius: 13px;
+            padding: 16px 20px;
+            color: #62447e;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 850px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 20px;
+            }
+
+            .brand {
+                font-size: 22px;
+            }
+
+            .header-tag {
+                display: none;
+            }
+
+            .container {
+                margin: 20px auto;
+                padding: 0 14px 25px;
+            }
+
+            .hero {
+                min-height: 220px;
+                padding: 25px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">SafeHer 💜</div>
+    <div class="header-tag">YOUR SAFETY MATTERS</div>
+</header>
+
+<div class="container">
+
+    <section class="hero">
+        <div class="hero-content">
+            <small>Your Trusted Circle</small>
+            <h1>Emergency Contacts</h1>
+            <p>
+                Keep your trusted people close.
+                Add the people you can reach out to whenever you need help.
+                Your safety and peace of mind matter.
+            </p>
+        </div>
+    </section>
+
+    <div class="message success"
+         th:if="${successMessage}"
+         th:text="${successMessage}">
+    </div>
+
+    <div class="message error"
+         th:if="${errorMessage}"
+         th:text="${errorMessage}">
+    </div>
+
+    <div class="content-grid">
+
+        <!-- Add Contact Form -->
+        <div class="card">
+
+            <div class="card-heading">
+                <div class="heading-icon">💜</div>
+                <div>
+                    <h2>Add a Contact</h2>
+                    <p class="subtitle">Add someone you trust</p>
+                </div>
+            </div>
+
+            <form th:action="@{/emergency-contacts}"
+                  th:object="${contact}"
+                  method="post">
+
+                <label for="contactName">Contact Name</label>
+
+                <input type="text"
+                       id="contactName"
+                       th:field="*{contactName}"
+                       placeholder="Enter contact name"
+                       maxlength="100"
+                       required>
+
+                <span class="field-error"
+                      th:if="${#fields.hasErrors('contactName')}"
+                      th:errors="*{contactName}">
+                </span>
+
+                <label for="phoneNumber">Phone Number</label>
+
+                <input type="tel"
+                       id="phoneNumber"
+                       th:field="*{phoneNumber}"
+                       placeholder="e.g. 0771234567 or +94771234567"
+                       maxlength="13"
+                       pattern="(0|\+94)?[1-9][0-9]{8}"
+                       title="Enter a valid Sri Lankan phone number"
+                       required>
+
+                <span class="field-error"
+                      th:if="${#fields.hasErrors('phoneNumber')}"
+                      th:errors="*{phoneNumber}">
+                </span>
+
+                <label for="relationship">Relationship</label>
+
+                <input type="text"
+                       id="relationship"
+                       th:field="*{relationship}"
+                       placeholder="e.g. Mother, Sister, Friend"
+                       maxlength="50"
+                       required>
+
+                <span class="field-error"
+                      th:if="${#fields.hasErrors('relationship')}"
+                      th:errors="*{relationship}">
+                </span>
+
+                <button type="submit" class="add-button">
+                    + Add Emergency Contact
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Contact List -->
+        <div class="card">
+
+            <div class="card-heading">
+                <div class="heading-icon">👥</div>
+                <div>
+                    <h2>My Trusted Contacts</h2>
+                    <p class="subtitle">People you can reach in an emergency</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table th:if="${not #lists.isEmpty(contacts)}">
+
+                    <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Phone Number</th>
+                        <th>Relationship</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="item : ${contacts}">
+
+                        <td th:text="${item.contactName}"></td>
+
+                        <td th:text="${item.phoneNumber}"></td>
+
+                        <td th:text="${item.relationship}"></td>
+
+                        <td>
+                            <form th:action="@{/emergency-contacts/delete/{id}(id=${item.id})}"
+                                  method="post"
+                                  onsubmit="return confirm('Are you sure you want to delete this contact?');">
+
+                                <button type="submit" class="delete">
+                                    Delete
+                                </button>
+
+                            </form>
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="empty"
+               th:if="${#lists.isEmpty(contacts)}">
+                <span class="empty-icon">♡</span>
+                No emergency contacts added yet.<br>
+                Add your trusted contacts to get started.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="bottom-note">
+        💜 <strong>A little reminder:</strong>
+        Choose people you trust and make sure their phone numbers are correct.
+    </div>
+
+    <a class="back" th:href="@{/dashboard}">
+        &larr; Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

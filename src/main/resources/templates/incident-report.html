@@ -1,0 +1,484 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>SafeHer - Incident Report</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5effb;
+            color: #332344;
+        }
+
+        header {
+            background: linear-gradient(110deg, #32145b, #7041a6);
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(50, 20, 91, 0.2);
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+        }
+
+        .header-tag {
+            font-size: 13px;
+            color: #eadcfb;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 0 22px 35px;
+        }
+
+        .hero {
+            min-height: 230px;
+            border-radius: 22px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 38px;
+            margin-bottom: 28px;
+            background:
+                    linear-gradient(90deg, rgba(39, 15, 70, 0.94), rgba(76, 37, 112, 0.72), rgba(76, 37, 112, 0.15)),
+                    url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1400&auto=format&fit=crop')
+                    center 35%/cover;
+            box-shadow: 0 10px 30px rgba(70, 36, 105, 0.15);
+        }
+
+        .hero-content {
+            max-width: 570px;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content small {
+            color: #e4cef9;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin: 12px 0;
+        }
+
+        .hero p {
+            color: #f0e7f8;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .message {
+            padding: 14px 18px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .success {
+            color: #18743a;
+            background: #e5f7eb;
+            border: 1px solid #bce5ca;
+        }
+
+        .error {
+            color: #b42318;
+            background: #fde8e8;
+            border: 1px solid #f5c2c2;
+        }
+
+        .card {
+            background: white;
+            padding: 32px;
+            border-radius: 20px;
+            box-shadow: 0 7px 25px rgba(64, 31, 94, 0.07);
+            border: 1px solid #eee4f8;
+        }
+
+        .card-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 10px;
+        }
+
+        .heading-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: #f0e6fb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: #48246e;
+            font-size: 25px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: #927da5;
+            margin-top: 4px;
+        }
+
+        .intro {
+            color: #786b83;
+            line-height: 1.8;
+            font-size: 14px;
+            margin: 18px 0 24px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 22px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-top: 17px;
+            font-weight: 700;
+            font-size: 13px;
+            color: #54376e;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px 14px;
+            margin-top: 8px;
+            border: 1px solid #e4d8ef;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            background: #fdfbff;
+            color: #332344;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #8d5bc0;
+            box-shadow: 0 0 0 3px rgba(141, 91, 192, 0.12);
+            background: white;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #b4a5c0;
+        }
+
+        textarea {
+            min-height: 155px;
+            resize: vertical;
+            line-height: 1.7;
+        }
+
+        .field-error {
+            display: block;
+            color: #d33;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .hint {
+            color: #927da5;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .submit-button {
+            width: 100%;
+            background: linear-gradient(110deg, #7041a6, #8d5bc0);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 25px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(112, 65, 166, 0.25);
+        }
+
+        .submit-button:disabled {
+            background: #a98ac4;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .notice {
+            background: #f8f3fc;
+            border: 1px solid #eee4f8;
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin-top: 22px;
+            color: #705a84;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .back {
+            display: inline-flex;
+            margin-top: 25px;
+            color: #7041a6;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .back:hover {
+            color: #32145b;
+            transform: translateX(-3px);
+        }
+
+        @media (max-width: 650px) {
+            header {
+                padding: 18px 20px;
+            }
+
+            .brand {
+                font-size: 22px;
+            }
+
+            .header-tag {
+                display: none;
+            }
+
+            .container {
+                margin: 20px auto;
+                padding: 0 14px 25px;
+            }
+
+            .hero {
+                min-height: 220px;
+                padding: 25px;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+
+            .card {
+                padding: 21px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">SafeHer 💜</div>
+    <div class="header-tag">YOUR VOICE MATTERS</div>
+</header>
+
+<div class="container">
+
+    <section class="hero">
+        <div class="hero-content">
+            <small>Speak Up. Be Heard.</small>
+            <h1>Incident Reporting</h1>
+            <p>
+                Your experience matters. Use this form to document
+                a safety-related incident and share the details
+                you feel comfortable providing.
+            </p>
+        </div>
+    </section>
+
+    <div class="message success"
+         th:if="${successMessage}"
+         th:text="${successMessage}">
+    </div>
+
+    <div class="message error"
+         th:if="${errorMessage}"
+         th:text="${errorMessage}">
+    </div>
+
+    <div class="card">
+
+        <div class="card-heading">
+            <div class="heading-icon">📝</div>
+            <div>
+                <h2>Report an Incident</h2>
+                <p class="subtitle">Share the details of your experience</p>
+            </div>
+        </div>
+
+        <p class="intro">
+            Please provide accurate information about the incident.
+            Required fields are marked by your browser's validation.
+        </p>
+
+        <form id="reportForm"
+              th:action="@{/incident-report}"
+              th:object="${report}"
+              method="post">
+
+            <div class="form-grid">
+
+                <div>
+                    <label for="reporterName">Reporter Name</label>
+
+                    <input type="text"
+                           id="reporterName"
+                           th:field="*{reporterName}"
+                           placeholder="Enter your name"
+                           maxlength="100"
+                           required>
+
+                    <span class="field-error"
+                          th:if="${#fields.hasErrors('reporterName')}"
+                          th:errors="*{reporterName}">
+                    </span>
+                </div>
+
+                <div>
+                    <label for="incidentType">Incident Type</label>
+
+                    <select id="incidentType"
+                            th:field="*{incidentType}"
+                            required>
+
+                        <option value="">Select Incident Type</option>
+                        <option value="Harassment">Harassment</option>
+                        <option value="Stalking">Stalking</option>
+                        <option value="Domestic Violence">Domestic Violence</option>
+                        <option value="Online Abuse">Online Abuse</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+
+                    <span class="field-error"
+                          th:if="${#fields.hasErrors('incidentType')}"
+                          th:errors="*{incidentType}">
+                    </span>
+                </div>
+
+                <div class="full-width">
+                    <label for="description">Incident Description</label>
+
+                    <textarea id="description"
+                              th:field="*{description}"
+                              placeholder="Describe what happened..."
+                              minlength="10"
+                              maxlength="2000"
+                              required></textarea>
+
+                    <p class="hint">
+                        Provide at least 10 characters. Maximum 2000 characters.
+                    </p>
+
+                    <span class="field-error"
+                          th:if="${#fields.hasErrors('description')}"
+                          th:errors="*{description}">
+                    </span>
+                </div>
+
+                <div class="full-width">
+                    <label for="location">Incident Location</label>
+
+                    <input type="text"
+                           id="location"
+                           th:field="*{location}"
+                           placeholder="Enter incident location (optional)"
+                           maxlength="255">
+
+                    <span class="field-error"
+                          th:if="${#fields.hasErrors('location')}"
+                          th:errors="*{location}">
+                    </span>
+                </div>
+
+            </div>
+
+            <button type="submit" class="submit-button" id="submitButton">
+                Submit Report
+            </button>
+
+        </form>
+
+        <div class="notice">
+            💜 <strong>Important:</strong>
+            This form records an incident in the SafeHer system.
+            It does not automatically contact the police, emergency services,
+            or your emergency contacts. If you are in immediate danger,
+            contact local emergency services directly.
+        </div>
+
+    </div>
+
+    <a class="back" th:href="@{/dashboard}">
+        &larr; Back to Dashboard
+    </a>
+
+</div>
+
+<script>
+    const reportForm = document.getElementById("reportForm");
+    const submitButton = document.getElementById("submitButton");
+
+    reportForm.addEventListener("submit", function(event) {
+
+        if (!reportForm.checkValidity()) {
+            return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting...";
+    });
+</script>
+
+</body>
+</html>

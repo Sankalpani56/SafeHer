@@ -1,0 +1,499 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SafeHer - Safe Journey</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            background: #f5effb;
+            color: #32145B;
+        }
+
+        header {
+            background: #32145B;
+            padding: 20px 7%;
+            color: white;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        header span {
+            color: #d4baff;
+        }
+
+        .hero {
+            padding: 55px 8%;
+            color: white;
+            background:
+                    linear-gradient(90deg, rgba(35,13,65,.94), rgba(70,32,108,.65)),
+                    url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1400&auto=format&fit=crop')
+                    center/cover;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin: 0 0 12px;
+        }
+
+        .hero p {
+            color: #eee4fa;
+            max-width: 550px;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 35px auto;
+            padding: 0 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 18px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 20px rgba(65,35,100,.07);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            margin: 14px 0 7px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd0ee;
+            border-radius: 9px;
+            font-family: inherit;
+        }
+
+        input:focus {
+            outline: 2px solid #b99be8;
+            border-color: #7041A6;
+        }
+
+        button {
+            border: none;
+            border-radius: 9px;
+            padding: 12px 17px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 700;
+        }
+
+        .primary {
+            background: #7041A6;
+            color: white;
+            margin-top: 18px;
+        }
+
+        .primary:hover {
+            background: #512b7d;
+        }
+
+        .safe-btn {
+            background: #168a55;
+            color: white;
+        }
+
+        .extend-btn {
+            background: #eee5f7;
+            color: #512b7d;
+        }
+
+        .journey {
+            border: 1px solid #eee5f7;
+            border-radius: 13px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+
+        .journey p {
+            color: #746981;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .IN_PROGRESS {
+            background: #eee5f7;
+            color: #7041A6;
+        }
+
+        .SAFE {
+            background: #e1f5e9;
+            color: #168a55;
+        }
+
+        .OVERDUE {
+            background: #fde8e8;
+            color: #c62828;
+        }
+
+        .flash {
+            padding: 13px;
+            border-radius: 9px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .success {
+            background: #e1f5e9;
+            color: #168a55;
+        }
+
+        .error {
+            background: #fde8e8;
+            color: #c62828;
+        }
+
+        .warning {
+            background: #fff5e5;
+            color: #87551a;
+            padding: 12px;
+            border-radius: 9px;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+
+        /* SMS DEMO STYLES */
+
+        .sms-demo {
+            background: #f1fff6;
+            border: 1px solid #b9e5ca;
+            border-radius: 13px;
+            padding: 20px;
+            margin-top: 18px;
+        }
+
+        .sms-demo h3 {
+            color: #168a55;
+            margin-top: 0;
+        }
+
+        .sms-badge {
+            display: inline-block;
+            background: #d9f5e4;
+            color: #168a55;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 800;
+            margin-left: 5px;
+        }
+
+        .sms-message {
+            background: white;
+            border: 1px solid #d8eadf;
+            padding: 16px;
+            border-radius: 10px;
+            color: #444;
+            font-size: 13px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .sms-demo p {
+            overflow-wrap: anywhere;
+        }
+
+        .sms-note {
+            background: #fff5e5;
+            color: #87551a;
+            padding: 11px;
+            border-radius: 8px;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 13px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .back {
+            display: inline-block;
+            margin: 10px 0 30px;
+            color: #7041A6;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        @media(max-width:600px) {
+            .hero h1 {
+                font-size: 29px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>Safe<span>Her.</span></header>
+
+<section class="hero">
+    <h1>Safe Journey Check-in</h1>
+    <p>
+        Let your trusted people know that you are travelling.
+        Keep track of your journey and check in when you arrive safely.
+    </p>
+</section>
+
+<main class="container">
+
+    <div th:if="${success}" class="flash success"
+         th:text="${success}"></div>
+
+    <div th:if="${error}" class="flash error"
+         th:text="${error}"></div>
+
+    <!-- CREATE NEW JOURNEY -->
+
+    <section class="card">
+
+        <h2>Plan a New Journey</h2>
+
+        <form th:action="@{/safe-journey/create}" method="post">
+
+            <label>Destination</label>
+            <input type="text"
+                   name="destination"
+                   maxlength="150"
+                   placeholder="Enter your destination"
+                   required>
+
+            <label>Journey Start Time</label>
+            <input type="datetime-local"
+                   id="startTime"
+                   name="startTime"
+                   required>
+
+            <label>Expected Arrival Time</label>
+            <input type="datetime-local"
+                   id="arrivalTime"
+                   name="expectedArrivalTime"
+                   required>
+
+            <button type="submit" class="primary">
+                + Start Journey
+            </button>
+
+        </form>
+
+        <div class="warning">
+            If you do not check in within 10 minutes after your
+            expected arrival time, the journey will be marked overdue.
+            A demo SMS preview will be generated for your saved
+            emergency contacts. No actual SMS will be sent.
+        </div>
+
+    </section>
+
+    <!-- MY JOURNEYS -->
+
+    <section class="card">
+
+        <h2>My Journeys</h2>
+
+        <div th:if="${#lists.isEmpty(journeys)}">
+            <p>You haven't created any journeys yet.</p>
+        </div>
+
+        <div th:each="journey : ${journeys}" class="journey">
+
+            <h3 th:text="${journey.destination}"></h3>
+
+            <span class="status"
+                  th:classappend="${journey.status}"
+                  th:text="${journey.status}">
+            </span>
+
+            <p>
+                Start:
+                <span th:text="${#temporals.format(journey.startTime, 'yyyy-MM-dd HH:mm')}"></span>
+                <br>
+
+                Expected Arrival:
+                <span th:text="${#temporals.format(journey.expectedArrivalTime, 'yyyy-MM-dd HH:mm')}"></span>
+            </p>
+
+            <!-- JOURNEY ACTIONS -->
+
+            <div class="actions"
+                 th:if="${journey.status == 'IN_PROGRESS'}">
+
+                <form th:action="@{/safe-journey/safe/{id}(id=${journey.id})}"
+                      method="post">
+
+                    <button type="submit" class="safe-btn">
+                        I'm Safe ✓
+                    </button>
+
+                </form>
+
+                <form th:action="@{/safe-journey/extend/{id}(id=${journey.id})}"
+                      method="post"
+                      onsubmit="return validateExtension(this)">
+
+                    <input type="datetime-local"
+                           name="newArrivalTime"
+                           required
+                           aria-label="New expected arrival time">
+
+                    <button type="submit" class="extend-btn">
+                        Extend Journey
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- OVERDUE WARNING -->
+
+            <div th:if="${journey.status == 'OVERDUE'}"
+                 class="warning">
+
+                This journey is overdue. Please check your safety.
+                If you are safe, contact your trusted people and
+                update your situation.
+
+            </div>
+
+            <!-- SMS DEMO PREVIEW -->
+
+            <div th:if="${journey.status == 'OVERDUE'
+                         and journey.demoSmsMessage != null}"
+                 class="sms-demo">
+
+                <h3>
+                    📩 Emergency SMS Alert
+                    <span class="sms-badge">DEMO ONLY</span>
+                </h3>
+
+                <p>
+                    <strong>Message Status:</strong>
+                    <span style="color:#168a55; font-weight:700;">
+                        Demo Message Generated
+                    </span>
+                </p>
+
+                <p>
+                    <strong>Recipient(s):</strong>
+                </p>
+
+                <p th:text="${journey.demoSmsRecipients}"></p>
+
+                <p>
+                    <strong>Message Preview:</strong>
+                </p>
+
+                <div class="sms-message"
+                     th:text="${journey.demoSmsMessage}">
+                </div>
+
+                <p th:if="${journey.demoSmsCreatedAt != null}"
+                   style="font-size:12px; color:#168a55;">
+
+                    Generated at:
+                    <span th:text="${#temporals.format(
+                        journey.demoSmsCreatedAt,
+                        'yyyy-MM-dd HH:mm')}">
+                    </span>
+
+                </p>
+
+                <div class="sms-note">
+                    <strong>Important:</strong>
+                    This is a demonstration feature only.
+                    The message has NOT been sent to the emergency
+                    contact. No actual SMS was delivered.
+                </div>
+
+            </div>
+
+            <!-- SAFE CONFIRMATION -->
+
+            <p th:if="${journey.status == 'SAFE'}">
+                ✓ You marked this journey as safe.
+            </p>
+
+        </div>
+
+    </section>
+
+    <a th:href="@{/dashboard}" class="back">
+        ← Back to Dashboard
+    </a>
+
+</main>
+
+<script>
+
+    const now = new Date();
+
+    now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+
+    const localNow = now.toISOString().slice(0, 16);
+
+    document.getElementById("startTime").value = localNow;
+    document.getElementById("startTime").min = localNow;
+    document.getElementById("arrivalTime").min = localNow;
+
+    document.getElementById("startTime").addEventListener("change", function() {
+        document.getElementById("arrivalTime").min = this.value;
+    });
+
+    function validateExtension(form) {
+
+        const newTime = new Date(form.newArrivalTime.value);
+
+        if (isNaN(newTime.getTime()) || newTime <= new Date()) {
+            alert("Please select a future arrival time.");
+            return false;
+        }
+
+        return confirm("Do you want to extend this journey?");
+    }
+
+</script>
+
+</body>
+</html>

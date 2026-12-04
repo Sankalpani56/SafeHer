@@ -1,0 +1,474 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>SafeHer - Location Sharing</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5effb;
+            color: #332344;
+        }
+
+        header {
+            background: linear-gradient(110deg, #32145b, #7041a6);
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(50, 20, 91, 0.2);
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+        }
+
+        .header-tag {
+            font-size: 13px;
+            color: #eadcfb;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 0 22px 35px;
+        }
+
+        .hero {
+            min-height: 240px;
+            border-radius: 22px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 38px;
+            margin-bottom: 28px;
+            background:
+                    linear-gradient(90deg, rgba(39, 15, 70, 0.94), rgba(76, 37, 112, 0.7), rgba(76, 37, 112, 0.12)),
+                    url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1400&auto=format&fit=crop')
+                    center/cover;
+            box-shadow: 0 10px 30px rgba(70, 36, 105, 0.15);
+        }
+
+        .hero-content {
+            max-width: 550px;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content small {
+            color: #e4cef9;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 37px;
+            margin: 12px 0;
+        }
+
+        .hero p {
+            color: #f0e7f8;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .main-card {
+            max-width: 760px;
+            margin: 0 auto;
+            background: white;
+            padding: 35px;
+            border-radius: 22px;
+            box-shadow: 0 7px 25px rgba(64, 31, 94, 0.07);
+            border: 1px solid #eee4f8;
+            text-align: center;
+        }
+
+        .location-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 18px;
+            border-radius: 23px;
+            background: #f0e6fb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: #48246e;
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .intro {
+            color: #82718f;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 500px;
+            margin: 0 auto 25px;
+        }
+
+        .get-button {
+            background: linear-gradient(110deg, #7041a6, #8d5bc0);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 11px;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .get-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(112, 65, 166, 0.25);
+        }
+
+        .get-button:disabled {
+            background: #a98ac4;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        #location {
+            margin-top: 25px;
+            line-height: 1.8;
+        }
+
+        .location-result {
+            background: #faf7fd;
+            border: 1px solid #eee4f8;
+            border-radius: 15px;
+            padding: 22px;
+            text-align: left;
+        }
+
+        .result-title {
+            color: #48246e;
+            font-weight: 800;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .coordinate {
+            background: white;
+            border: 1px solid #eee4f8;
+            padding: 13px;
+            border-radius: 9px;
+            margin-top: 10px;
+            font-size: 13px;
+            color: #665174;
+            overflow-wrap: anywhere;
+        }
+
+        .coordinate strong {
+            color: #7041a6;
+        }
+
+        .map-link {
+            display: block;
+            margin-top: 17px;
+            background: #7041a6;
+            color: white;
+            padding: 13px 18px;
+            border-radius: 9px;
+            text-decoration: none;
+            text-align: center;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .map-link:hover {
+            background: #32145b;
+        }
+
+        .copy-button {
+            width: 100%;
+            margin-top: 11px;
+            background: #eee4f8;
+            color: #7041a6;
+            padding: 13px 18px;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .copy-button:hover {
+            background: #e1d0f2;
+        }
+
+        #copyMessage {
+            text-align: center;
+            color: #18743a;
+            font-size: 13px;
+            margin-top: 12px;
+            font-weight: 600;
+        }
+
+        .status-message {
+            color: #7041a6;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .error-message {
+            color: #b42318;
+            background: #fde8e8;
+            border-radius: 10px;
+            padding: 14px;
+            font-size: 13px;
+        }
+
+        .notice {
+            max-width: 760px;
+            margin: 20px auto 0;
+            background: #eee4f8;
+            border-radius: 12px;
+            padding: 16px 20px;
+            color: #62447e;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .back {
+            display: inline-flex;
+            margin-top: 25px;
+            color: #7041a6;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .back:hover {
+            color: #32145b;
+            transform: translateX(-3px);
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 20px;
+            }
+
+            .brand {
+                font-size: 22px;
+            }
+
+            .header-tag {
+                display: none;
+            }
+
+            .container {
+                margin: 20px auto;
+                padding: 0 14px 25px;
+            }
+
+            .hero {
+                min-height: 220px;
+                padding: 25px;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+
+            .main-card {
+                padding: 23px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">SafeHer 💜</div>
+    <div class="header-tag">YOUR SAFETY MATTERS</div>
+</header>
+
+<div class="container">
+
+    <section class="hero">
+        <div class="hero-content">
+            <small>Stay Connected</small>
+            <h1>Location Sharing</h1>
+            <p>
+                Know where you are and access your location
+                through Google Maps whenever you need it.
+            </p>
+        </div>
+    </section>
+
+    <div class="main-card">
+
+        <div class="location-icon">📍</div>
+
+        <h2>Share Your Location</h2>
+
+        <p class="intro">
+            Allow location access in your browser to retrieve
+            your current coordinates and generate a Google Maps link.
+        </p>
+
+        <button class="get-button"
+                id="getLocationButton"
+                onclick="getLocation()">
+            Get My Location
+        </button>
+
+        <div id="location" aria-live="polite"></div>
+
+    </div>
+
+    <div class="notice">
+        💜 <strong>Privacy reminder:</strong>
+        Your browser will ask for permission to access your location.
+        This page displays your location and creates a shareable link.
+        It does not automatically send your location to anyone.
+    </div>
+
+    <a th:href="@{/dashboard}" class="back">
+        &larr; Back to Dashboard
+    </a>
+
+</div>
+
+<script>
+    let currentMapLink = "";
+
+    function getLocation() {
+
+        const locationDiv = document.getElementById("location");
+        const button = document.getElementById("getLocationButton");
+
+        currentMapLink = "";
+
+        if (navigator.geolocation) {
+
+            locationDiv.innerHTML =
+                '<p class="status-message">Getting your location... Please wait.</p>';
+
+            button.disabled = true;
+            button.textContent = "Locating...";
+
+            navigator.geolocation.getCurrentPosition(
+
+                function(position) {
+
+                    const latitude = position.coords.latitude;
+                    const longitude = position.coords.longitude;
+
+                    currentMapLink =
+                        "https://www.google.com/maps?q=" +
+                        latitude + "," + longitude;
+
+                    locationDiv.innerHTML =
+                        '<div class="location-result">' +
+                        '<p class="result-title">✓ Location Retrieved Successfully!</p>' +
+                        '<div class="coordinate"><strong>Latitude:</strong> ' + latitude + '</div>' +
+                        '<div class="coordinate"><strong>Longitude:</strong> ' + longitude + '</div>' +
+                        '<a href="' + currentMapLink + '" target="_blank" rel="noopener noreferrer" class="map-link">View Location on Google Maps ↗</a>' +
+                        '<button type="button" class="copy-button" onclick="copyLocation()">Copy Location Link</button>' +
+                        '<p id="copyMessage" aria-live="polite"></p>' +
+                        '</div>';
+
+                    button.disabled = false;
+                    button.textContent = "Refresh My Location";
+
+                },
+
+                function(error) {
+
+                    let message = "Unable to access location. Please allow location permission.";
+
+                    if (error.code === 1) {
+                        message = "Location permission was denied. Please allow location access in your browser settings.";
+                    } else if (error.code === 2) {
+                        message = "Your location is currently unavailable. Please try again.";
+                    } else if (error.code === 3) {
+                        message = "Location request timed out. Please try again.";
+                    }
+
+                    locationDiv.innerHTML =
+                        '<p class="error-message">' + message + '</p>';
+
+                    button.disabled = false;
+                    button.textContent = "Try Again";
+
+                },
+
+                {
+                    enableHighAccuracy: true,
+                    timeout: 15000,
+                    maximumAge: 0
+                }
+            );
+
+        } else {
+
+            locationDiv.innerHTML =
+                '<p class="error-message">Geolocation is not supported by this browser.</p>';
+
+        }
+    }
+
+    function copyLocation() {
+
+        const copyMessage = document.getElementById("copyMessage");
+
+        if (!currentMapLink) {
+            copyMessage.innerText = "Please get your location first.";
+            return;
+        }
+
+        if (!navigator.clipboard) {
+            copyMessage.innerText = "Clipboard access is unavailable. Please copy the Google Maps link manually.";
+            return;
+        }
+
+        navigator.clipboard.writeText(currentMapLink)
+            .then(function() {
+                copyMessage.innerText =
+                    "✓ Location link copied successfully!";
+            })
+            .catch(function() {
+                copyMessage.innerText =
+                    "Unable to copy link. Please try again.";
+            });
+    }
+</script>
+
+</body>
+</html>

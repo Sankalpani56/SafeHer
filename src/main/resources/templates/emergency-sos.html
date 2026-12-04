@@ -1,0 +1,762 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SafeHer - Emergency SOS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5effb;
+            color: #32145B;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #32145B;
+            color: white;
+            padding: 19px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .brand span {
+            color: #d4baff;
+        }
+
+        .header-label {
+            font-size: 13px;
+            color: #e6d8fa;
+        }
+
+        .hero {
+            min-height: 280px;
+            background:
+                    linear-gradient(90deg, rgba(35, 13, 65, 0.93), rgba(70, 32, 108, 0.55)),
+                    url('https://images.unsplash.com/photo-1517841905240-472988babdf9?w=1400&auto=format&fit=crop') center 35% / cover;
+            display: flex;
+            align-items: center;
+            padding: 45px 8%;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.16);
+            border: 1px solid rgba(255,255,255,0.25);
+            padding: 7px 15px;
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 17px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 39px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #eee4fa;
+            line-height: 1.7;
+            font-size: 15px;
+            max-width: 500px;
+        }
+
+        .main-container {
+            max-width: 950px;
+            margin: -25px auto 50px;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .sos-card {
+            background: white;
+            border-radius: 22px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(65, 35, 100, 0.10);
+        }
+
+        .sos-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .sos-description {
+            color: #777080;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .sos-button {
+            width: 155px;
+            height: 155px;
+            border-radius: 50%;
+            border: 9px solid #f8e8f0;
+            background: linear-gradient(145deg, #e94d72, #bd174b);
+            color: white;
+            font-size: 35px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            cursor: pointer;
+            margin: 28px 0 18px;
+            box-shadow: 0 9px 25px rgba(189, 23, 75, 0.28);
+            transition: 0.25s;
+        }
+
+        .sos-button:hover {
+            transform: scale(1.06);
+            box-shadow: 0 12px 30px rgba(189, 23, 75, 0.35);
+        }
+
+        .sos-button:focus-visible,
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #9c70d2;
+            outline-offset: 4px;
+        }
+
+        .sos-hint {
+            color: #95899f;
+            font-size: 12px;
+        }
+
+        #message {
+            display: none;
+            margin: 20px auto 0;
+            max-width: 600px;
+            padding: 13px 17px;
+            background: #f1eafb;
+            color: #512b7d;
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .notice {
+            margin: 20px auto 0;
+            max-width: 650px;
+            padding: 13px 16px;
+            background: #fff7ed;
+            color: #86521e;
+            border-radius: 10px;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .section-heading {
+            margin: 38px 0 18px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            margin-bottom: 6px;
+        }
+
+        .section-heading p {
+            color: #81758e;
+            font-size: 13px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
+        }
+
+        .contact {
+            background: white;
+            border: 1px solid #eee5f7;
+            border-radius: 17px;
+            padding: 22px;
+            box-shadow: 0 5px 18px rgba(65, 35, 100, 0.05);
+            transition: 0.2s;
+        }
+
+        .contact:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 24px rgba(65, 35, 100, 0.10);
+        }
+
+        .contact-icon {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 13px;
+            background: #f1eafb;
+            font-size: 21px;
+            margin-bottom: 13px;
+        }
+
+        .contact h3 {
+            font-size: 17px;
+            margin-bottom: 6px;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-phone {
+            color: #81758e;
+            font-size: 13px;
+            margin-bottom: 17px;
+        }
+
+        .contact-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .whatsapp,
+        .sms {
+            display: inline-block;
+            flex: 1;
+            min-width: 105px;
+            text-align: center;
+            padding: 11px 12px;
+            border: none;
+            border-radius: 9px;
+            color: white;
+            text-decoration: none;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .whatsapp {
+            background: #20b968;
+        }
+
+        .whatsapp:hover {
+            background: #159b53;
+        }
+
+        .sms {
+            background: #7041A6;
+        }
+
+        .sms:hover {
+            background: #512b7d;
+        }
+
+        .empty-state {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: #81758e;
+            line-height: 1.8;
+        }
+
+        .add-contact {
+            display: inline-block;
+            margin-top: 12px;
+            color: #7041A6;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .back {
+            display: inline-block;
+            margin: 30px 0 10px;
+            color: #7041A6;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .back:hover,
+        .add-contact:hover {
+            text-decoration: underline;
+        }
+
+        /* SMS Modal */
+
+        .sms-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            inset: 0;
+            background: rgba(28, 12, 47, 0.72);
+            justify-content: center;
+            align-items: center;
+            padding: 18px;
+        }
+
+        .sms-box {
+            background: white;
+            width: 100%;
+            max-width: 440px;
+            padding: 28px;
+            border-radius: 20px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+            animation: appear 0.2s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .sms-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f1eafb;
+            border-radius: 14px;
+            font-size: 24px;
+            margin: 0 auto 13px;
+        }
+
+        .sms-box h2 {
+            color: #32145B;
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            margin-bottom: 17px;
+        }
+
+        .sms-status {
+            background: #f1eafb;
+            color: #512b7d;
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .sms-recipient {
+            font-size: 13px;
+            color: #62576d;
+            margin-bottom: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .message-preview {
+            background: #f8f5fc;
+            border: 1px solid #eee5f7;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: left;
+            margin: 12px 0;
+        }
+
+        .message-preview strong {
+            font-size: 13px;
+        }
+
+        .message-preview p {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            line-height: 1.6;
+            font-size: 13px;
+            color: #62576d;
+            margin-top: 8px;
+        }
+
+        .demo-note {
+            background: #fff7ed;
+            color: #92551c;
+            border-radius: 9px;
+            padding: 11px;
+            font-size: 12px;
+            text-align: center;
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+
+        .close-button {
+            width: 100%;
+            padding: 13px;
+            background: #7041A6;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .close-button:hover {
+            background: #512b7d;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 17px 5%;
+            }
+
+            .header-label {
+                display: none;
+            }
+
+            .hero {
+                min-height: 240px;
+                padding: 35px 7%;
+            }
+
+            .hero h1 {
+                font-size: 31px;
+            }
+
+            .main-container {
+                padding: 0 13px;
+            }
+
+            .sos-card {
+                padding: 28px 17px;
+            }
+
+            .sos-card h2 {
+                font-size: 23px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sms-box {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">Safe<span>Her.</span></div>
+    <div class="header-label">Your Safety, Our Priority</div>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-tag">YOUR SAFETY MATTERS</span>
+        <h1>Emergency SOS Support</h1>
+        <p>
+            Your trusted contacts are just a step away.
+            Prepare an emergency alert with your current location.
+        </p>
+    </div>
+</section>
+
+<main class="main-container">
+
+    <section class="sos-card">
+
+        <h2>Need Emergency Assistance?</h2>
+
+        <p class="sos-description">
+            Press the SOS button to get your current location
+            and prepare a message to share with your emergency contacts.
+        </p>
+
+        <button class="sos-button"
+                type="button"
+                onclick="activateSOS()">
+            SOS
+        </button>
+
+        <p class="sos-hint">
+            Press the button and confirm to prepare your location.
+        </p>
+
+        <p id="message" role="status" aria-live="polite"></p>
+
+        <div class="notice">
+            <strong>Important:</strong> This is a prototype feature.
+            It does not automatically contact the police, emergency services,
+            or your contacts. You must choose a contact and send the WhatsApp
+            message yourself. SMS is currently a demo preview only.
+        </div>
+
+    </section>
+
+    <div class="section-heading">
+        <h2>Your Emergency Contacts</h2>
+        <p>Choose a trusted contact to prepare an emergency message.</p>
+    </div>
+
+    <div th:if="${#lists.isEmpty(contacts)}" class="empty-state">
+        <p>You haven't added any emergency contacts yet.</p>
+        <a th:href="@{/emergency-contacts}" class="add-contact">
+            + Add Emergency Contacts
+        </a>
+    </div>
+
+    <div class="contact-grid"
+         th:unless="${#lists.isEmpty(contacts)}">
+
+        <div th:each="contact : ${contacts}" class="contact">
+
+            <div class="contact-icon">👤</div>
+
+            <h3 th:text="${contact.contactName}">Contact Name</h3>
+
+            <p class="contact-phone"
+               th:text="${contact.phoneNumber}">
+                Phone Number
+            </p>
+
+            <div class="contact-actions">
+
+                <a class="whatsapp"
+                   href="#"
+                   th:href="@{'https://wa.me/' + ${#strings.replace(#strings.replace(#strings.replace(contact.phoneNumber, '+', ''), ' ', ''), '-', '')}}"
+                   th:attr="data-phone=${#strings.replace(#strings.replace(#strings.replace(contact.phoneNumber, '+', ''), ' ', ''), '-', '')}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    WhatsApp Alert
+                </a>
+
+                <button class="sms"
+                        type="button"
+                        th:attr="data-phone=${contact.phoneNumber}"
+                        onclick="showSmsDemo(this)">
+                    SMS Preview
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <a th:href="@{/dashboard}" class="back">
+        ← Back to Dashboard
+    </a>
+
+</main>
+
+<!-- SMS Preview Modal -->
+
+<div id="smsModal"
+     class="sms-modal"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="smsTitle"
+     onclick="closeSmsOnBackground(event)">
+
+    <div class="sms-box">
+
+        <div class="sms-icon">📩</div>
+
+        <h2 id="smsTitle">SMS Alert Preview</h2>
+
+        <div class="sms-status">
+            <strong>Status:</strong> Demo Preview
+        </div>
+
+        <p class="sms-recipient">
+            <strong>To:</strong>
+            <span id="smsPhone"></span>
+        </p>
+
+        <div class="message-preview">
+            <strong>Message:</strong>
+            <p id="smsMessage"></p>
+        </div>
+
+        <div class="demo-note">
+            <strong>Demo Mode</strong><br>
+            No SMS was actually sent. This is only a message preview.
+        </div>
+
+        <button type="button"
+                class="close-button"
+                onclick="closeSmsDemo()">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+    let currentMapLink = "";
+
+    function activateSOS() {
+
+        const confirmed = confirm(
+            "Are you sure you want to activate the emergency SOS alert?"
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        const message = document.getElementById("message");
+
+        message.style.display = "block";
+        message.innerText = "Getting your current location...";
+
+        currentMapLink = "";
+
+        if (navigator.geolocation) {
+
+            navigator.geolocation.getCurrentPosition(
+
+                function(position) {
+
+                    const latitude = position.coords.latitude;
+                    const longitude = position.coords.longitude;
+
+                    currentMapLink =
+                        "https://www.google.com/maps?q=" +
+                        latitude + "," + longitude;
+
+                    message.innerText =
+                        "Your location is ready! Choose a WhatsApp contact below to share your emergency message.";
+
+                    document.querySelectorAll(".whatsapp").forEach(function(button) {
+
+                        const phone = button.getAttribute("data-phone");
+
+                        const whatsappMessage =
+                            "🆘 EMERGENCY ALERT!\n" +
+                            "I need help. This is an emergency.\n" +
+                            "My current location: " + currentMapLink;
+
+                        button.href =
+                            "https://wa.me/" + phone +
+                            "?text=" + encodeURIComponent(whatsappMessage);
+
+                    });
+
+                },
+
+                function(error) {
+
+                    currentMapLink = "";
+
+                    let errorMessage =
+                        "Location unavailable. Please allow location permission.";
+
+                    if (error.code === error.PERMISSION_DENIED) {
+                        errorMessage =
+                            "Location permission was denied. Please allow location access in your browser settings.";
+                    } else if (error.code === error.POSITION_UNAVAILABLE) {
+                        errorMessage =
+                            "Your current location is unavailable. Please try again.";
+                    } else if (error.code === error.TIMEOUT) {
+                        errorMessage =
+                            "Getting your location took too long. Please try again.";
+                    }
+
+                    message.innerText = errorMessage;
+
+                },
+
+                {
+                    enableHighAccuracy: true,
+                    timeout: 15000,
+                    maximumAge: 0
+                }
+
+            );
+
+        } else {
+
+            message.innerText =
+                "Location is not supported by this browser.";
+
+        }
+
+    }
+
+
+    function showSmsDemo(button) {
+
+        const phone = button.getAttribute("data-phone");
+
+        let smsMessage =
+            "EMERGENCY ALERT!\n" +
+            "I need help. This is an emergency.\n" +
+            "Please contact me as soon as possible.\n\n";
+
+        if (currentMapLink !== "") {
+
+            smsMessage +=
+                "My current location:\n" + currentMapLink;
+
+        } else {
+
+            smsMessage +=
+                "My current location: Not available. Please activate SOS first.";
+
+        }
+
+        document.getElementById("smsPhone").textContent = phone;
+        document.getElementById("smsMessage").textContent = smsMessage;
+        document.getElementById("smsModal").style.display = "flex";
+
+    }
+
+
+    function closeSmsDemo() {
+
+        document.getElementById("smsModal").style.display = "none";
+
+    }
+
+
+    function closeSmsOnBackground(event) {
+
+        if (event.target.id === "smsModal") {
+            closeSmsDemo();
+        }
+
+    }
+
+
+    document.addEventListener("keydown", function(event) {
+
+        if (event.key === "Escape") {
+            closeSmsDemo();
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
